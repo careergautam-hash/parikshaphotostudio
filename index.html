@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>फोटो + हस्ताक्षर मेकर और KB कंप्रेसर — बिहार फॉर्म स्पेशल</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 32px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 18px 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffedd5;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    header p {
+      font-size: 13px;
+      color: #dbeafe;
+      margin-top: 4px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .step-num {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    /* Demo button */
+    .btn-demo {
+      width: 100%;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1.5px dashed var(--primary);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-demo:active {
+      background: #dbeafe;
+    }
+
+    /* Upload grid */
+    .upload-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 14px 8px;
+      background: #f8fafc;
+      cursor: pointer;
+      min-height: 112px;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+
+    .upload-box.loaded {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .upload-box input[type="file"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .upload-icon {
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+
+    .upload-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .upload-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Mode Selector */
+    .mode-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .mode-btn.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    .mode-btn span.tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .mode-btn.active span.tag {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Form Controls */
+    .form-row {
+      margin-bottom: 12px;
+    }
+
+    .form-row:last-child {
+      margin-bottom: 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .date-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .date-row input[type="date"] {
+      flex: 1;
+    }
+
+    .btn-today {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-today:active {
+      background: var(--accent-hover);
+    }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .toggle-row span {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+    }
+
+    /* Sliders */
+    .slider-box {
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    /* KB Presets */
+    .kb-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .kb-btn {
+      padding: 10px 4px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .kb-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .custom-kb-wrap {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .custom-kb-wrap.show {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Preview Area */
+    .preview-wrapper {
+      background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 16px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      overflow: hidden;
+    }
+
+    #previewCanvas {
+      max-width: 100%;
+      max-height: 360px;
+      height: auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      background: #fff;
+    }
+
+    .status-badge {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: #fcd34d;
+    }
+
+    .dim-info {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .btn-download {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-download:active {
+      background: var(--accent-hover);
+      transform: translateY(1px);
+    }
+
+    /* Guide Box */
+    .guide-box {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      color: #78350f;
+    }
+
+    .guide-box h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .guide-box ul {
+      padding-left: 18px;
+    }
+
+    .guide-box li {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">BPSC • BSSC • बिहार पुलिस • SSC • रेलवे स्पेशल</div>
+    <h1>फोटो + हस्ताक्षर मेकर और KB कंप्रेसर</h1>
+    <p>एक ही स्ट्रिप में फोटो और साइन जोड़ें, तारीख (DOP) लिखें और सटीक KB में डाउनलोड करें</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Step 1: Upload -->
+    <div class="card">
+      <div class="card-title">
+        <span><span class="step-num">चरण 1</span> फोटो और हस्ताक्षर चुनें</span>
+      </div>
+
+      <button type="button" class="btn-demo" id="loadDemoBtn">
+        ⚡ डेमो फोटो और साइन लोड करें (तुरंत टेस्ट करें)
+      </button>
+
+      <div class="upload-grid">
+        <label class="upload-box" id="photoBox">
+          <input type="file" id="photoInput" accept="image/*" />
+          <div class="upload-icon">📷</div>
+          <div class="upload-label">पासपोर्ट फोटो चुनें</div>
+          <div class="upload-sub" id="photoStatus">गैलरी से चुनें</div>
+        </label>
+
+        <label class="upload-box" id="signBox">
+          <input type="file" id="signInput" accept="image/*" />
+          <div class="upload-icon">✍️</div>
+          <div class="upload-label">हस्ताक्षर चुनें</div>
+          <div class="upload-sub" id="signStatus">सादा कागज़ पर साइन</div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Step 2: Layout Mode -->
+    <div class="card">
+      <div class="card-title">
+        <span><span class="step-num">चरण 2</span> फ़ॉर्मेट चुनें (Layout Mode)</span>
+      </div>
+      <div class="mode-group">
+        <button type="button" class="mode-btn active" data-mode="both">
+          <span>मोड 1: फोटो + हस्ताक्षर एक साथ (Vertical Strip)</span>
+          <span class="tag">सबसे ज़्यादा उपयोगी</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="photo">
+          <span>मोड 2: केवल फोटो + DOP पट्टी</span>
+          <span class="tag">Only Photo</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="sign">
+          <span>मोड 3: केवल हस्ताक्षर (साफ़ और डार्क)</span>
+          <span class="tag">Only Sign</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 3: Name, DOP & Signature Enhancement -->
+    <div class="card">
+      <div class="card-title">
+        <span><span class="step-num">चरण 3</span> नाम, फोटो की तारीख (DOP) और साफ़-सफ़ाई</span>
+      </div>
+
+      <label class="toggle-row" for="dopToggle">
+        <span>फोटो के नीचे नाम और DOP पट्टी जोड़ें</span>
+        <input type="checkbox" id="dopToggle" checked />
+      </label>
+
+      <div id="dopFields">
+        <div class="form-row">
+          <label class="field-label" for="applicantName">आवेदक का नाम (अंग्रेज़ी में - वैकल्पिक)</label>
+          <input type="text" id="applicantName" placeholder="जैसे: GAUTAM KUMAR" maxlength="32" />
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="dopDate">फोटो खिंचवाने की तारीख (DOP)</label>
+          <div class="date-row">
+            <input type="date" id="dopDate" />
+            <button type="button" class="btn-today" id="todayBtn">आज की तारीख डालें</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-box" style="margin-top: 12px;">
+        <div class="slider-header">
+          <span>हस्ताक्षर की स्याही गहरा करें (Signature Contrast)</span>
+          <span id="contrastVal">130%</span>
+        </div>
+        <input type="range" id="signContrast" min="100" max="220" value="130" />
+      </div>
+    </div>
+
+    <!-- Step 4: Exact KB Compressor -->
+    <div class="card">
+      <div class="card-title">
+        <span><span class="step-num">चरण 4</span> फ़ाइल साइज़ चुनें (Strict KB Limit)</span>
+      </div>
+
+      <div class="kb-grid">
+        <button type="button" class="kb-btn" data-kb="20">20 KB से कम</button>
+        <button type="button" class="kb-btn active" data-kb="50">50 KB से कम</button>
+        <button type="button" class="kb-btn" data-kb="100">100 KB से कम</button>
+        <button type="button" class="kb-btn" data-kb="custom">कस्टम KB</button>
+      </div>
+
+      <div class="custom-kb-wrap" id="customKbWrap">
+        <label class="field-label" style="margin:0; white-space:nowrap;">अधिकतम KB:</label>
+        <input type="number" id="customKbInput" min="5" max="1000" value="30" />
+      </div>
+    </div>
+
+    <!-- Step 5: Live Preview & Download -->
+    <div class="card">
+      <div class="card-title">
+        <span><span class="step-num">चरण 5</span> लाइव प्रिव्यू और डाउनलोड</span>
+      </div>
+
+      <div class="preview-wrapper">
+        <canvas id="previewCanvas"></canvas>
+      </div>
+
+      <div class="status-badge" id="statusBadge">
+        कृपया फोटो/साइन चुनें या "डेमो फोटो और साइन लोड करें" दबाएँ
+      </div>
+      <div class="dim-info" id="dimInfo">पिक्सल साइज़: —</div>
+
+      <button type="button" class="btn-download" id="downloadBtn">
+        ⬇️ JPG डाउनलोड करें
+      </button>
+    </div>
+
+    <!-- Bihar Form Rules Guide -->
+    <div class="guide-box">
+      <h3>📌 बिहार सरकारी फॉर्म के लिए ज़रूरी नियम:</h3>
+      <ul>
+        <li><strong>साफ़ बैकग्राउंड:</strong> पासपोर्ट फोटो का बैकग्राउंड हल्का या सफेद रखें और दोनों कान साफ़ दिखें।</li>
+        <li><strong>ताज़ा तारीख (DOP):</strong> फोटो पर छपी तारीख फॉर्म भरने की तारीख से <strong>3 महीने से पुरानी</strong> नहीं होनी चाहिए।</li>
+        <li><strong>हस्ताक्षर:</strong> सफेद बिना लाइन वाले कागज़ पर काले या नीले पेन से साफ़ हस्ताक्षर करें।</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // State
+      let photoImg = null;
+      let signImg = null;
+      let currentMode = 'both'; // 'both' | 'photo' | 'sign'
+      let targetLimitKB = 50;
+      let isCustomKB = false;
+      let finalBlob = null;
+      let finalSizeKB = 0;
+
+      // DOM Elements
+      const photoInput = document.getElementById('photoInput');
+      const signInput = document.getElementById('signInput');
+      const photoBox = document.getElementById('photoBox');
+      const signBox = document.getElementById('signBox');
+      const photoStatus = document.getElementById('photoStatus');
+      const signStatus = document.getElementById('signStatus');
+      const loadDemoBtn = document.getElementById('loadDemoBtn');
+
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      const dopToggle = document.getElementById('dopToggle');
+      const dopFields = document.getElementById('dopFields');
+      const applicantName = document.getElementById('applicantName');
+      const dopDate = document.getElementById('dopDate');
+      const todayBtn = document.getElementById('todayBtn');
+      const signContrast = document.getElementById('signContrast');
+      const contrastVal = document.getElementById('contrastVal');
+
+      const kbBtns = document.querySelectorAll('.kb-btn');
+      const customKbWrap = document.getElementById('customKbWrap');
+      const customKbInput = document.getElementById('customKbInput');
+
+      const previewCanvas = document.getElementById('previewCanvas');
+      const statusBadge = document.getElementById('statusBadge');
+      const dimInfo = document.getElementById('dimInfo');
+      const downloadBtn = document.getElementById('downloadBtn');
+
+      // Set Today's Date by default
+      function setTodayDate() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        dopDate.value = `${yyyy}-${mm}-${dd}`;
+      }
+      setTodayDate();
+
+      // Format YYYY-MM-DD to DD-MM-YYYY
+      function formatIndianDate(isoStr) {
+        if (!isoStr) return '';
+        const parts = isoStr.split('-');
+        if (parts.length !== 3) return isoStr;
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+      }
+
+      // Generate Demo Photo & Signature using Canvas
+      function loadDemoSamples() {
+        // 1. Demo Passport Photo
+        const pCanvas = document.createElement('canvas');
+        pCanvas.width = 350;
+        pCanvas.height = 450;
+        const pCtx = pCanvas.getContext('2d');
+
+        // Light sky/white background
+        pCtx.fillStyle = '#e0f2fe';
+        pCtx.fillRect(0, 0, 350, 450);
+
+        // Shoulders / Shirt
+        pCtx.fillStyle = '#1e3a8a';
+        pCtx.beginPath();
+        pCtx.ellipse(175, 430, 125, 110, 0, Math.PI, 0);
+        pCtx.fill();
+
+        // Collar
+        pCtx.fillStyle = '#ffffff';
+        pCtx.beginPath();
+        pCtx.moveTo(135, 325);
+        pCtx.lineTo(175, 375);
+        pCtx.lineTo(215, 325);
+        pCtx.closePath();
+        pCtx.fill();
+
+        // Neck
+        pCtx.fillStyle = '#e2a77f';
+        pCtx.fillRect(148, 275, 54, 60);
+
+        // Face
+        pCtx.fillStyle = '#f1b994';
+        pCtx.beginPath();
+        pCtx.ellipse(175, 200, 68, 86, 0, 0, Math.PI * 2);
+        pCtx.fill();
+
+        // Hair
+        pCtx.fillStyle = '#1e293b';
+        pCtx.beginPath();
+        pCtx.ellipse(175, 145, 72, 48, 0, Math.PI, 0);
+        pCtx.fill();
+
+        // Eyes & Smile
+        pCtx.fillStyle = '#0f172a';
+        pCtx.beginPath();
+        pCtx.arc(150, 195, 5, 0, Math.PI * 2);
+        pCtx.arc(200, 195, 5, 0, Math.PI * 2);
+        pCtx.fill();
+
+        pCtx.strokeStyle = '#7c2d12';
+        pCtx.lineWidth = 3;
+        pCtx.beginPath();
+        pCtx.arc(175, 228, 18, 0.15 * Math.PI, 0.85 * Math.PI);
+        pCtx.stroke();
+
+        // Label watermark on demo photo
+        pCtx.fillStyle = 'rgba(30, 58, 138, 0.15)';
+        pCtx.font = 'bold 20px sans-serif';
+        pCtx.textAlign = 'center';
+        pCtx.fillText('DEMO PHOTO', 175, 45);
+
+        // 2. Demo Signature
+        const sCanvas = document.createElement('canvas');
+        sCanvas.width = 350;
+        sCanvas.height = 130;
+        const sCtx = sCanvas.getContext('2d');
+        sCtx.fillStyle = '#ffffff';
+        sCtx.fillRect(0, 0, 350, 130);
+
+        sCtx.strokeStyle = '#0f172a';
+        sCtx.lineWidth = 3.2;
+        sCtx.lineCap = 'round';
+        sCtx.lineJoin = 'round';
+        sCtx.beginPath();
+        sCtx.moveTo(45, 85);
+        sCtx.bezierCurveTo(65, 25, 95, 25, 85, 85);
+        sCtx.bezierCurveTo(105, 55, 125, 55, 130, 82);
+        sCtx.bezierCurveTo(145, 45, 165, 90, 185, 65);
+        sCtx.bezierCurveTo(205, 40, 220, 85, 255, 65);
+        sCtx.lineTo(305, 62);
+        sCtx.stroke();
+
+        // Underline flourish
+        sCtx.lineWidth = 2;
+        sCtx.beginPath();
+        sCtx.moveTo(55, 100
