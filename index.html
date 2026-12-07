@@ -1,750 +1,211 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>तुरंत फोटो-साइन — फोटो + हस्ताक्षर मेकर और KB कंप्रेसर</title>
-  <style>
-    :root {
-      --primary: #1e3a8a;
-      --primary-dark: #172554;
-      --accent: #ea580c;
-      --accent-hover: #c2410c;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --success-bg: #dcfce7;
-      --success-text: #166534;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: rgba(30, 58, 138, 0.15);
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 36px;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: #ffffff;
-      padding: 18px 16px;
-      text-align: center;
-      border-bottom: 4px solid var(--accent);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    }
-
-    header .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffedd5;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    header h1 {
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    header p {
-      font-size: 13px;
-      color: #dbeafe;
-      margin-top: 4px;
-    }
-
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-    }
-
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 8px;
-    }
-
-    .step-num {
-      background: var(--primary);
-      color: #fff;
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-right: 6px;
-    }
-
-    .btn-demo {
-      width: 100%;
-      background: #eff6ff;
-      color: var(--primary);
-      border: 2px dashed var(--primary);
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      touch-action: manipulation;
-    }
-
-    .btn-demo:active {
-      background: #dbeafe;
-    }
-
-    /* Full-box mobile-safe file input */
-    .upload-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .upload-box {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      border: 2px dashed var(--border);
-      border-radius: 10px;
-      padding: 14px 8px;
-      background: #f8fafc;
-      min-height: 115px;
-      overflow: hidden;
-    }
-
-    .upload-box.loaded {
-      border-color: #16a34a;
-      background: #f0fdf4;
-    }
-
-    .upload-box input[type="file"] {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: pointer;
-      z-index: 5;
-      font-size: 100px;
-    }
-
-    .upload-icon {
-      font-size: 26px;
-      margin-bottom: 4px;
-      pointer-events: none;
-    }
-
-    .upload-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      pointer-events: none;
-    }
-
-    .upload-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-      pointer-events: none;
-    }
-
-    /* Mode Selector */
-    .mode-group {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .mode-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      text-align: left;
-      touch-action: manipulation;
-    }
-
-    .mode-btn.active {
-      border-color: var(--primary);
-      background: #eff6ff;
-      color: var(--primary);
-    }
-
-    .mode-btn span.tag {
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: #e2e8f0;
-      color: #334155;
-      pointer-events: none;
-    }
-
-    .mode-btn.active span.tag {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .form-row {
-      margin-bottom: 12px;
-    }
-
-    .form-row:last-child {
-      margin-bottom: 0;
-    }
-
-    label.field-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 5px;
-    }
-
-    input[type="text"],
-    input[type="date"],
-    input[type="number"] {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-size: 15px;
-      color: var(--text);
-      background: #fff;
-    }
-
-    .date-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .date-row input[type="date"] {
-      flex: 1;
-    }
-
-    .btn-today {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 0 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
-    }
-
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #f8fafc;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
-      margin-bottom: 12px;
-      cursor: pointer;
-    }
-
-    .toggle-row span {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .toggle-row input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
-      accent-color: var(--primary);
-    }
-
-    .slider-box {
-      background: #f8fafc;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
-    }
-
-    .slider-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--primary);
-    }
-
-    .kb-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .kb-btn {
-      padding: 10px 4px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-      text-align: center;
-      touch-action: manipulation;
-    }
-
-    .kb-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .custom-kb-wrap {
-      display: none;
-      margin-top: 8px;
-    }
-
-    .custom-kb-wrap.show {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .preview-wrapper {
-      background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 16px 16px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 180px;
-      overflow: hidden;
-    }
-
-    #previewCanvas {
-      max-width: 100%;
-      max-height: 360px;
-      height: auto;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      background: #fff;
-    }
-
-    .status-badge {
-      width: 100%;
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      text-align: center;
-      background: var(--success-bg);
-      color: var(--success-text);
-      border: 1px solid #86efac;
-    }
-
-    .status-badge.warn {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border-color: #fcd34d;
-    }
-
-    .dim-info {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-      text-align: center;
-      font-weight: 600;
-    }
-
-    .btn-download {
-      width: 100%;
-      margin-top: 12px;
-      padding: 14px 16px;
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      touch-action: manipulation;
-    }
-
-    .btn-download:active {
-      background: var(--accent-hover);
-      transform: translateY(1px);
-    }
-
-    .guide-box {
-      background: #fffbeb;
-      border: 1.5px solid #fde68a;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 13px;
-      color: #78350f;
-    }
-
-    .guide-box h3 {
-      font-size: 14px;
-      font-weight: 700;
-      color: #92400e;
-      margin-bottom: 6px;
-    }
-
-    .guide-box ul {
-      padding-left: 18px;
-    }
-
-    .guide-box li {
-      margin-bottom: 4px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>तुरंत फोटो-साइन मेकर और KB कंप्रेसर</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#f1f5f9;color:#0f172a;padding-bottom:30px}
+header{background:#1e3a8a;color:#fff;padding:16px;text-align:center;border-bottom:4px solid #ea580c}
+header h1{font-size:19px;margin:4px 0}
+header p{font-size:12px;color:#dbeafe}
+.wrap{max-width:600px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;border:1px solid #cbd5e1}
+.title{font-size:15px;font-weight:700;color:#1e3a8a;margin-bottom:10px;border-bottom:1px solid #e2e8f0;padding-bottom:6px}
+.btn-demo{width:100%;padding:12px;background:#eff6ff;color:#1e3a8a;border:2px dashed #1e3a8a;border-radius:8px;font-weight:700;font-size:14px;margin-bottom:10px;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.up-box{border:2px dashed #94a3b8;border-radius:8px;padding:12px 6px;text-align:center;background:#f8fafc;display:block;cursor:pointer}
+.up-box.ok{border-color:#16a34a;background:#f0fdf4}
+.up-box input{display:block;width:100%;margin-top:6px;font-size:11px}
+.mode-btn,.kb-btn{padding:10px;border:1.5px solid #cbd5e1;border-radius:8px;background:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.mode-btn{width:100%;text-align:left;margin-bottom:6px;display:block}
+.mode-btn.act,.kb-btn.act{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+.kb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+input[type=text],input[type=date],input[type=number]{width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:6px;font-size:14px;margin-top:4px;margin-bottom:8px}
+.row{display:flex;gap:6px;align-items:center}
+.btn-sm{padding:9px 10px;background:#ea580c;color:#fff;border:none;border-radius:6px;font-weight:700;font-size:12px;white-space:nowrap;cursor:pointer}
+.prev{background:#e2e8f0;padding:12px;border-radius:8px;text-align:center;min-height:150px}
+canvas{max-width:100%;max-height:320px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.badge{margin-top:10px;padding:10px;border-radius:8px;background:#dcfce7;color:#166534;font-weight:700;font-size:13px;text-align:center}
+.dl{width:100%;margin-top:10px;padding:14px;background:#ea580c;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer}
+</style>
 </head>
 <body>
-
-  <header>
-    <div class="badge">BPSC • BSSC • बिहार पुलिस • SSC • रेलवे स्पेशल</div>
-    <h1>तुरंत फोटो-साइन मेकर और KB कंप्रेसर</h1>
-    <p>एक ही स्ट्रिप में फोटो और साइन जोड़ें, तारीख (DOP) लिखें और सटीक KB में डाउनलोड करें</p>
-  </header>
-
-  <div class="container">
-
-    <!-- Step 1 -->
-    <div class="card">
-      <div class="card-title">
-        <span><span class="step-num">चरण 1</span> फोटो और हस्ताक्षर चुनें</span>
-      </div>
-
-      <button type="button" class="btn-demo" id="loadDemoBtn" onclick="window.appLoadDemo()">
-        ⚡ डेमो फोटो और साइन लोड करें (तुरंत टेस्ट करें)
-      </button>
-
-      <div class="upload-grid">
-        <div class="upload-box" id="photoBox">
-          <input type="file" id="photoInput" accept="image/*" onchange="window.appFileChange(this, true)" />
-          <div class="upload-icon">📷</div>
-          <div class="upload-label">पासपोर्ट फोटो चुनें</div>
-          <div class="upload-sub" id="photoStatus">यहाँ टच करके चुनें</div>
-        </div>
-
-        <div class="upload-box" id="signBox">
-          <input type="file" id="signInput" accept="image/*" onchange="window.appFileChange(this, false)" />
-          <div class="upload-icon">✍️</div>
-          <div class="upload-label">हस्ताक्षर चुनें</div>
-          <div class="upload-sub" id="signStatus">सादा कागज़ पर साइन</div>
-        </div>
-      </div>
+<header>
+  <div>BPSC • BSSC • बिहार पुलिस • SSC • रेलवे स्पेशल</div>
+  <h1>तुरंत फोटो-साइन मेकर और KB कंप्रेसर</h1>
+  <p>फोटो + साइन जोड़ें, तारीख (DOP) लिखें और सटीक KB में डाउनलोड करें</p>
+</header>
+<div class="wrap">
+  <div class="card">
+    <div class="title">चरण 1: फोटो और हस्ताक्षर चुनें</div>
+    <button type="button" class="btn-demo" id="demoBtn">⚡ डेमो फोटो और साइन लोड करें (तुरंत टेस्ट करें)</button>
+    <div class="grid2">
+      <div class="up-box" id="pBox"><b>📷 पासपोर्ट फोटो</b><input type="file" id="pIn" accept="image/*"></div>
+      <div class="up-box" id="sBox"><b>✍️ हस्ताक्षर (Sign)</b><input type="file" id="sIn" accept="image/*"></div>
     </div>
-
-    <!-- Step 2 -->
-    <div class="card">
-      <div class="card-title">
-        <span><span class="step-num">चरण 2</span> फ़ॉर्मेट चुनें (Layout Mode)</span>
-      </div>
-      <div class="mode-group">
-        <button type="button" class="mode-btn active" data-mode="both" onclick="window.appSetMode('both', this)">
-          <span>मोड 1: फोटो + हस्ताक्षर एक साथ (Vertical Strip)</span>
-          <span class="tag">सबसे ज़्यादा उपयोगी</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="photo" onclick="window.appSetMode('photo', this)">
-          <span>मोड 2: केवल फोटो + DOP पट्टी</span>
-          <span class="tag">Only Photo</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="sign" onclick="window.appSetMode('sign', this)">
-          <span>मोड 3: केवल हस्ताक्षर (साफ़ और डार्क)</span>
-          <span class="tag">Only Sign</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Step 3 -->
-    <div class="card">
-      <div class="card-title">
-        <span><span class="step-num">चरण 3</span> नाम, फोटो की तारीख (DOP) और साफ़-सफ़ाई</span>
-      </div>
-
-      <label class="toggle-row" for="dopToggle">
-        <span>फोटो के नीचे नाम और DOP पट्टी जोड़ें</span>
-        <input type="checkbox" id="dopToggle" checked onchange="window.appToggleDop()" />
-      </label>
-
-      <div id="dopFields">
-        <div class="form-row">
-          <label class="field-label" for="applicantName">आवेदक का नाम (अंग्रेज़ी में - वैकल्पिक)</label>
-          <input type="text" id="applicantName" placeholder="जैसे: GAUTAM KUMAR" maxlength="32" oninput="window.appRender()" />
-        </div>
-
-        <div class="form-row">
-          <label class="field-label" for="dopDate">फोटो खिंचवाने की तारीख (DOP)</label>
-          <div class="date-row">
-            <input type="date" id="dopDate" onchange="window.appRender()" />
-            <button type="button" class="btn-today" onclick="window.appSetToday()">आज की तारीख डालें</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="slider-box" style="margin-top: 12px;">
-        <div class="slider-header">
-          <span>हस्ताक्षर की स्याही गहरा करें (Signature Contrast)</span>
-          <span id="contrastVal">130%</span>
-        </div>
-        <input type="range" id="signContrast" min="100" max="220" value="130" oninput="window.appUpdateContrast(this.value)" />
-      </div>
-    </div>
-
-    <!-- Step 4 -->
-    <div class="card">
-      <div class="card-title">
-        <span><span class="step-num">चरण 4</span> फ़ाइल साइज़ चुनें (Strict KB Limit)</span>
-      </div>
-
-      <div class="kb-grid">
-        <button type="button" class="kb-btn" onclick="window.appSetKB(20, this)">20 KB से कम</button>
-        <button type="button" class="kb-btn active" onclick="window.appSetKB(50, this)">50 KB से कम</button>
-        <button type="button" class="kb-btn" onclick="window.appSetKB(100, this)">100 KB से कम</button>
-        <button type="button" class="kb-btn" onclick="window.appSetKB('custom', this)">कस्टम KB</button>
-      </div>
-
-      <div class="custom-kb-wrap" id="customKbWrap">
-        <label class="field-label" style="margin:0; white-space:nowrap;">अधिकतम KB:</label>
-        <input type="number" id="customKbInput" min="5" max="1000" value="30" oninput="window.appRender()" />
-      </div>
-    </div>
-
-    <!-- Step 5 -->
-    <div class="card">
-      <div class="card-title">
-        <span><span class="step-num">चरण 5</span> लाइव प्रिव्यू और डाउनलोड</span>
-      </div>
-
-      <div class="preview-wrapper">
-        <canvas id="previewCanvas"></canvas>
-      </div>
-
-      <div class="status-badge" id="statusBadge">
-        तैयार है ✅ ऊपर से फोटो चुनें या "डेमो फोटो और साइन लोड करें" दबाएँ
-      </div>
-      <div class="dim-info" id="dimInfo">पिक्सल साइज़: —</div>
-
-      <button type="button" class="btn-download" onclick="window.appDownload()">
-        ⬇️ JPG डाउनलोड करें
-      </button>
-    </div>
-
-    <div class="guide-box">
-      <h3>📌 बिहार सरकारी फॉर्म के लिए ज़रूरी नियम:</h3>
-      <ul>
-        <li><strong>साफ़ बैकग्राउंड:</strong> पासपोर्ट फोटो का बैकग्राउंड हल्का या सफेद रखें और दोनों कान साफ़ दिखें।</li>
-        <li><strong>ताज़ा तारीख (DOP):</strong> फोटो पर छपी तारीख फॉर्म भरने की तारीख से <strong>3 महीने से पुरानी</strong> नहीं होनी चाहिए।</li>
-        <li><strong>हस्ताक्षर:</strong> सफेद बिना लाइन वाले कागज़ पर काले या नीले पेन से साफ़ हस्ताक्षर करें।</li>
-      </ul>
-    </div>
-
   </div>
 
-  <script>
-    var photoImg = null;
-    var signImg = null;
-    var currentMode = 'both';
-    var targetLimitKB = 50;
-    var isCustomKB = false;
-    var finalDataUrl = '';
-    var finalSizeKB = 0;
+  <div class="card">
+    <div class="title">चरण 2: फ़ॉर्मेट चुनें</div>
+    <button type="button" class="mode-btn act" data-m="both">मोड 1: फोटो + हस्ताक्षर एक साथ (Vertical Strip)</button>
+    <button type="button" class="mode-btn" data-m="photo">मोड 2: केवल फोटो + DOP पट्टी</button>
+    <button type="button" class="mode-btn" data-m="sign">मोड 3: केवल हस्ताक्षर (साफ़ और डार्क)</button>
+  </div>
 
-    function appSetToday() {
-      var now = new Date();
-      var yyyy = now.getFullYear();
-      var mm = String(now.getMonth() + 1).padStart(2, '0');
-      var dd = String(now.getDate()).padStart(2, '0');
-      document.getElementById('dopDate').value = yyyy + '-' + mm + '-' + dd;
-      appRender();
+  <div class="card">
+    <div class="title">चरण 3: नाम, DOP तारीख और साइन डार्कनेस</div>
+    <label><input type="checkbox" id="dopChk" checked> <b>फोटो के नीचे नाम और DOP पट्टी जोड़ें</b></label>
+    <div id="dopArea" style="margin-top:8px">
+      <input type="text" id="uName" placeholder="आवेदक का नाम (जैसे: GAUTAM KUMAR)">
+      <div class="row">
+        <input type="date" id="uDate" style="margin:0">
+        <button type="button" class="btn-sm" id="todayBtn">आज की तारीख</button>
+      </div>
+    </div>
+    <div style="margin-top:10px;font-size:13px"><b>हस्ताक्षर गहरा करें: <span id="cVal">130%</span></b>
+      <input type="range" id="sCon" min="100" max="220" value="130" style="width:100%">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="title">चरण 4: सटीक KB साइज़ चुनें</div>
+    <div class="kb-grid">
+      <button type="button" class="kb-btn" data-k="20">20 KB</button>
+      <button type="button" class="kb-btn act" data-k="50">50 KB</button>
+      <button type="button" class="kb-btn" data-k="100">100 KB</button>
+      <button type="button" class="kb-btn" data-k="custom">कस्टम</button>
+    </div>
+    <input type="number" id="cKb" value="30" min="5" max="1000" style="display:none" placeholder="KB लिखें">
+  </div>
+
+  <div class="card">
+    <div class="title">चरण 5: प्रिव्यू और डाउनलोड</div>
+    <div class="prev"><canvas id="cv"></canvas></div>
+    <div class="badge" id="stat">लोड हो रहा है...</div>
+    <button type="button" class="dl" id="dlBtn">⬇️ JPG डाउनलोड करें</button>
+  </div>
+</div>
+
+<script>
+var pImg=null,sImg=null,mode='both',limKB=50,isCust=false,outUrl='',outKB=0;
+function $(id){return document.getElementById(id)}
+function setToday(){var d=new Date();$('uDate').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmtD(s){if(!s)return'';var p=s.split('-');return p.length===3?p[2]+'-'+p[1]+'-'+p[0]:s}
+
+function loadDemo(){
+  var c1=document.createElement('canvas');c1.width=300;c1.height=380;
+  var x1=c1.getContext('2d');x1.fillStyle='#dbeafe';x1.fillRect(0,0,300,380);
+  x1.fillStyle='#1e3a8a';x1.beginPath();x1.ellipse(150,370,110,95,0,Math.PI,0);x1.fill();
+  x1.fillStyle='#f1b994';x1.beginPath();x1.ellipse(150,170,58,72,0,0,Math.PI*2);x1.fill();
+  x1.fillStyle='#0f172a';x1.beginPath();x1.ellipse(150,122,62,40,0,Math.PI,0);x1.fill();
+  x1.beginPath();x1.arc(130,165,4,0,7);x1.arc(170,165,4,0,7);x1.fill();
+
+  var c2=document.createElement('canvas');c2.width=300;c2.height=110;
+  var x2=c2.getContext('2d');x2.fillStyle='#fff';x2.fillRect(0,0,300,110);
+  x2.strokeStyle='#0f172a';x2.lineWidth=3;x2.beginPath();
+  x2.moveTo(40,75);x2.bezierCurveTo(60,20,90,20,80,75);x2.bezierCurveTo(110,45,140,85,170,55);x2.lineTo(250,55);x2.stroke();
+
+  var i1=new Image(),i2=new Image(),n=0;
+  function ok(){if(++n===2){pImg=i1;sImg=i2;$('pBox').classList.add('ok');$('sBox').classList.add('ok');if(!$('uName').value)$('uName').value='GAUTAM KUMAR';render()}}
+  i1.onload=ok;i2.onload=ok;i1.src=c1.toDataURL();i2.src=c2.toDataURL();
+}
+
+function readImg(inp,isP){
+  if(!inp.files||!inp.files[0])return;
+  var r=new FileReader();
+  r.onload=function(e){var im=new Image();im.onload=function(){if(isP){pImg=im;$('pBox').classList.add('ok')}else{sImg=im;$('sBox').classList.add('ok')}render()};im.src=e.target.result};
+  r.readAsDataURL(inp.files[0]);
+}
+
+function makeCanvas(sc){
+  var w=Math.round(340*sc),pad=Math.max(2,Math.round(3*sc)),pH=Math.round(w*1.25),sH=Math.round(120*sc);
+  var dop=$('dopChk').checked,nm=$('uName').value.trim().toUpperCase(),dt=fmtD($('uDate').value);
+  var hN=dop&&nm.length>0,hD=dop&&dt.length>0,dH=(hN||hD)?Math.round((hN&&hD?48:30)*sc):0;
+  var W=w+pad*2,H=pad*2+(mode==='both'?pH+dH+pad+sH:(mode==='photo'?pH+dH:sH));
+  var c=document.createElement('canvas');c.width=W;c.height=H;
+  var ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  var y=pad;
+  if(mode!=='sign'){
+    if(pImg){
+      var ir=pImg.width/pImg.height,br=w/pH,sx=0,sy=0,sw=pImg.width,sh=pImg.height;
+      if(ir>br){sw=pImg.height*br;sx=(pImg.width-sw)/2}else{sh=pImg.width/br;sy=(pImg.height-sh)/2}
+      ctx.drawImage(pImg,sx,sy,sw,sh,pad,y,w,pH);
+    }else{ctx.fillStyle='#e2e8f0';ctx.fillRect(pad,y,w,pH);ctx.fillStyle='#475569';ctx.font='bold '+Math.round(14*sc)+'px sans-serif';ctx.textAlign='center';ctx.fillText('पासपोर्ट फोटो',W/2,y+pH/2)}
+    y+=pH;
+    if(dH>0){
+      ctx.fillStyle='#fff';ctx.fillRect(pad,y,w,dH);
+      ctx.strokeStyle='#000';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(pad+w,y);ctx.stroke();
+      ctx.fillStyle='#000';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font='bold '+Math.round(14*sc)+'px Arial';
+      if(hN&&hD){ctx.fillText(nm,W/2,y+dH*0.32);ctx.fillText('DOP: '+dt,W/2,y+dH*0.72)}
+      else{ctx.fillText(hN?nm:'DOP: '+dt,W/2,y+dH*0.5)}
+      y+=dH;
     }
-
-    function formatIndianDate(isoStr) {
-      if (!isoStr) return '';
-      var parts = isoStr.split('-');
-      if (parts.length !== 3) return isoStr;
-      return parts[2] + '-' + parts[1] + '-' + parts[0];
-    }
-
-    function appLoadDemo() {
-      var pCanvas = document.createElement('canvas');
-      pCanvas.width = 350;
-      pCanvas.height = 450;
-      var pCtx = pCanvas.getContext('2d');
-
-      pCtx.fillStyle = '#e0f2fe';
-      pCtx.fillRect(0, 0, 350, 450);
-
-      pCtx.fillStyle = '#1e3a8a';
-      pCtx.beginPath();
-      pCtx.ellipse(175, 430, 125, 110, 0, Math.PI, 0);
-      pCtx.fill();
-
-      pCtx.fillStyle = '#ffffff';
-      pCtx.beginPath();
-      pCtx.moveTo(135, 325);
-      pCtx.lineTo(175, 375);
-      pCtx.lineTo(215, 325);
-      pCtx.closePath();
-      pCtx.fill();
-
-      pCtx.fillStyle = '#e2a77f';
-      pCtx.fillRect(148, 275, 54, 60);
-
-      pCtx.fillStyle = '#f1b994';
-      pCtx.beginPath();
-      pCtx.ellipse(175, 200, 68, 86, 0, 0, Math.PI * 2);
-      pCtx.fill();
-
-      pCtx.fillStyle = '#1e293b';
-      pCtx.beginPath();
-      pCtx.ellipse(175, 145, 72, 48, 0, Math.PI, 0);
-      pCtx.fill();
-
-      pCtx.fillStyle = '#0f172a';
-      pCtx.beginPath();
-      pCtx.arc(150, 195, 5, 0, Math.PI * 2);
-      pCtx.arc(200, 195, 5, 0, Math.PI * 2);
-      pCtx.fill();
-
-      pCtx.strokeStyle = '#7c2d12';
-      pCtx.lineWidth = 3;
-      pCtx.beginPath();
-      pCtx.arc(175, 228, 18, 0.15 * Math.PI, 0.85 * Math.PI);
-      pCtx.stroke();
-
-      pCtx.fillStyle = 'rgba(30, 58, 138, 0.2)';
-      pCtx.font = 'bold 20px sans-serif';
-      pCtx.textAlign = 'center';
-      pCtx.fillText('DEMO PHOTO', 175, 45);
-
-      var sCanvas = document.createElement('canvas');
-      sCanvas.width = 350;
-      sCanvas.height = 130;
-      var sCtx = sCanvas.getContext('2d');
-      sCtx.fillStyle = '#ffffff';
-      sCtx.fillRect(0, 0, 350, 130);
-
-      sCtx.strokeStyle = '#0f172a';
-      sCtx.lineWidth = 3.5;
-      sCtx.lineCap = 'round';
-      sCtx.lineJoin = 'round';
-      sCtx.beginPath();
-      sCtx.moveTo(45, 85);
-      sCtx.bezierCurveTo(65, 25, 95, 25, 85, 85);
-      sCtx.bezierCurveTo(105, 55, 125, 55, 130, 82);
-      sCtx.bezierCurveTo(145, 45, 165, 90, 185, 65);
-      sCtx.bezierCurveTo(205, 40, 220, 85, 255, 65);
-      sCtx.lineTo(305, 62);
-      sCtx.stroke();
-
-      sCtx.lineWidth = 2;
-      sCtx.beginPath();
-      sCtx.moveTo(55, 100);
-      sCtx.quadraticCurveTo(175, 92, 295, 98);
-      sCtx.stroke();
-
-      var img1 = new Image();
-      var img2 = new Image();
-      var loaded = 0;
-
-      function done() {
-        loaded++;
-        if (loaded === 2) {
-          photoImg = img1;
-          signImg = img2;
-          document.getElementById('photoBox').classList.add('loaded');
-          document.getElementById('signBox').classList.add('loaded');
-          document.getElementById('photoStatus').textContent = 'डेमो फोटो लोड ✅';
-          document.getElementById('signStatus').textContent = 'डेमो साइन लोड ✅';
-          var nameEl = document.getElementById('applicantName');
-          if (!nameEl.value.trim()) {
-            nameEl.value = 'GAUTAM KUMAR';
-          }
-          appRender();
+  }
+  if(mode==='both'){ctx.fillStyle='#000';ctx.fillRect(pad,y,w,pad);y+=pad}
+  if(mode!=='photo'){
+    if(sImg){
+      var scv=document.createElement('canvas');scv.width=w;scv.height=sH;
+      var sctx=scv.getContext('2d');sctx.fillStyle='#fff';sctx.fillRect(0,0,w,sH);
+      var r=Math.min((w-16)/sImg.width,(sH-16)/sImg.height),dw=sImg.width*r,dh=sImg.height*r;
+      sctx.drawImage(sImg,(w-dw)/2,(sH-dh)/2,dw,dh);
+      var cf=parseInt($('sCon').value,10)/100;
+      if(cf>1.01){
+        var id=sctx.getImageData(0,0,w,sH),d=id.data;
+        for(var i=0;i<d.length;i+=4){
+          if((d[i]+d[i+1]+d[i+2])/3>185){d[i]=d[i+1]=d[i+2]=255}
+          else{for(var k=0;k<3;k++)d[i+k]=Math.max(0,Math.min(255,((d[i+k]-128)*cf)+110))}
         }
+        sctx.putImageData(id,0,0);
       }
+      ctx.drawImage(scv,pad,y);
+    }else{ctx.fillStyle='#f8fafc';ctx.fillRect(pad,y,w,sH);ctx.fillStyle='#475569';ctx.font='bold '+Math.round(14*sc)+'px sans-serif';ctx.textAlign='center';ctx.fillText('हस्ताक्षर (Signature)',W/2,y+sH/2)}
+  }
+  ctx.strokeStyle='#000';ctx.lineWidth=pad;ctx.strokeRect(pad/2,pad/2,W-pad,H-pad);
+  return c;
+}
 
-      img1.onload = done;
-      img2.onload = done;
-      img1.src = pCanvas.toDataURL('image/png');
-      img2.src = sCanvas.toDataURL('image/png');
-    }
+function render(){
+  var lim=isCust?(parseFloat($('cKb').value)||50):limKB;
+  var tgt=Math.max(2048,(lim-0.5)*1024),sc=1,best='',bLen=Infinity,fCv=null;
+  for(var s=0;s<5;s++){
+    var cv=makeCanvas(sc),lo=0.08,hi=0.95,u=cv.toDataURL('image/jpeg',lo),len=Math.ceil(u.split(',')[1].length*0.75);
+    if(len<=tgt){
+      for(var i=0;i<8;i++){var m=(lo+hi)/2,u2=cv.toDataURL('image/jpeg',m),l2=Math.ceil(u2.split(',')[1].length*0.75);if(l2<=tgt){u=u2;len=l2;lo=m}else hi=m}
+      best=u;bLen=len;fCv=cv;break;
+    }else{best=u;bLen=len;fCv=cv;sc*=0.78}
+  }
+  outUrl=best;outKB=(bLen/1024).toFixed(1);
+  var im=new Image();im.onload=function(){var pv=$('cv');pv.width=fCv.width;pv.height=fCv.height;pv.getContext('2d').drawImage(im,0,0)};im.src=best;
+  $('stat').textContent='✅ सिस्टम चालू है • फ़ाइल साइज़: '+outKB+' KB ('+lim+' KB से कम) • '+fCv.width+'×'+fCv.height+'px';
+}
 
-    function appFileChange(input, isPhoto) {
-      var file = input.files && input.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function (e) {
-        var img = new Image();
-        img.onload = function () {
-          if (isPhoto) {
-            photoImg = img;
-            document.getElementById('photoBox').classList.add('loaded');
-            document.getElementById('photoStatus').textContent = 'फोटो तैयार ✅';
-          } else {
-            signImg = img;
-            document.getElementById('signBox').classList.add('loaded');
-            document.getElementById('signStatus').textContent = 'हस्ताक्षर तैयार ✅';
-          }
-          appRender();
-        };
-        img.src = e.target.resu
+$('demoBtn').onclick=loadDemo;
+$('pIn').onchange=function(){readImg(this,true)};
+$('sIn').onchange=function(){readImg(this,false)};
+$('dopChk').onchange=function(){$('dopArea').style.display=this.checked?'block':'none';render()};
+$('uName').oninput=render;
+$('uDate').onchange=render;
+$('todayBtn').onclick=function(){setToday();render()};
+$('sCon').oninput=function(){$('cVal').textContent=this.value+'%';render()};
+$('cKb').oninput=render;
+$('dlBtn').onclick=function(){if(!outUrl)return;var a=document.createElement('a');a.href=outUrl;a.download='Turant_Photo_Sign_'+Math.ceil(outKB)+'KB.jpg';document.body.appendChild(a);a.click();document.body.removeChild(a)};
+
+document.querySelectorAll('.mode-btn').forEach(function(b){
+  b.onclick=function(){document.querySelectorAll('.mode-btn').forEach(function(x){x.classList.remove('act')});b.classList.add('act');mode=b.dataset.m;render()};
+});
+document.querySelectorAll('.kb-btn').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('.kb-btn').forEach(function(x){x.classList.remove('act')});b.classList.add('act');
+    if(b.dataset.k==='custom'){isCust=true;$('cKb').style.display='block'}else{isCust=false;$('cKb').style.display='none';limKB=Number(b.dataset.k)}
+    render();
+  };
+});
+
+setToday();render();
+</script>
+</body>
+</html>
+
