@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>फोटो + हस्ताक्षर मेकर और KB कंप्रेसर — बिहार फॉर्म स्पेशल</title>
+  <title>तुरंत फोटो-साइन — फोटो + हस्ताक्षर मेकर और KB कंप्रेसर</title>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -25,7 +25,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
+      -webkit-tap-highlight-color: rgba(30, 58, 138, 0.15);
     }
 
     body {
@@ -33,7 +33,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 32px;
+      padding-bottom: 36px;
     }
 
     header {
@@ -54,7 +54,6 @@
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 6px;
-      letter-spacing: 0.3px;
     }
 
     header h1 {
@@ -105,13 +104,12 @@
       margin-right: 6px;
     }
 
-    /* Demo button */
     .btn-demo {
       width: 100%;
       background: #eff6ff;
       color: var(--primary);
-      border: 1.5px dashed var(--primary);
-      padding: 10px 12px;
+      border: 2px dashed var(--primary);
+      padding: 12px;
       border-radius: 8px;
       font-size: 14px;
       font-weight: 700;
@@ -121,13 +119,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      touch-action: manipulation;
     }
 
     .btn-demo:active {
       background: #dbeafe;
     }
 
-    /* Upload grid */
+    /* Full-box mobile-safe file input */
     .upload-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -135,6 +134,7 @@
     }
 
     .upload-box {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -144,10 +144,8 @@
       border-radius: 10px;
       padding: 14px 8px;
       background: #f8fafc;
-      cursor: pointer;
-      min-height: 112px;
-      transition: border-color 0.2s, background 0.2s;
-      position: relative;
+      min-height: 115px;
+      overflow: hidden;
     }
 
     .upload-box.loaded {
@@ -157,27 +155,34 @@
 
     .upload-box input[type="file"] {
       position: absolute;
-      width: 1px;
-      height: 1px;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       opacity: 0;
-      overflow: hidden;
+      cursor: pointer;
+      z-index: 5;
+      font-size: 100px;
     }
 
     .upload-icon {
       font-size: 26px;
       margin-bottom: 4px;
+      pointer-events: none;
     }
 
     .upload-label {
       font-size: 14px;
       font-weight: 700;
       color: var(--text);
+      pointer-events: none;
     }
 
     .upload-sub {
       font-size: 11px;
       color: var(--muted);
       margin-top: 2px;
+      pointer-events: none;
     }
 
     /* Mode Selector */
@@ -191,7 +196,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 12px;
+      padding: 12px;
       border: 1.5px solid var(--border);
       border-radius: 8px;
       background: #fff;
@@ -200,6 +205,7 @@
       color: var(--text);
       cursor: pointer;
       text-align: left;
+      touch-action: manipulation;
     }
 
     .mode-btn.active {
@@ -214,6 +220,7 @@
       border-radius: 4px;
       background: #e2e8f0;
       color: #334155;
+      pointer-events: none;
     }
 
     .mode-btn.active span.tag {
@@ -221,7 +228,6 @@
       color: #fff;
     }
 
-    /* Form Controls */
     .form-row {
       margin-bottom: 12px;
     }
@@ -250,11 +256,6 @@
       background: #fff;
     }
 
-    input:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
     .date-row {
       display: flex;
       gap: 8px;
@@ -274,13 +275,9 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      touch-action: manipulation;
     }
 
-    .btn-today:active {
-      background: var(--accent-hover);
-    }
-
-    /* Toggle Switch */
     .toggle-row {
       display: flex;
       align-items: center;
@@ -300,12 +297,11 @@
     }
 
     .toggle-row input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       accent-color: var(--primary);
     }
 
-    /* Sliders */
     .slider-box {
       background: #f8fafc;
       padding: 10px 12px;
@@ -326,7 +322,6 @@
       accent-color: var(--primary);
     }
 
-    /* KB Presets */
     .kb-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -344,6 +339,7 @@
       color: var(--text);
       cursor: pointer;
       text-align: center;
+      touch-action: manipulation;
     }
 
     .kb-btn.active {
@@ -363,7 +359,6 @@
       gap: 8px;
     }
 
-    /* Preview Area */
     .preview-wrapper {
       background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 16px 16px;
       border: 1.5px solid var(--border);
@@ -428,6 +423,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      touch-action: manipulation;
     }
 
     .btn-download:active {
@@ -435,7 +431,6 @@
       transform: translateY(1px);
     }
 
-    /* Guide Box */
     .guide-box {
       background: #fffbeb;
       border: 1.5px solid #fde68a;
@@ -465,61 +460,61 @@
 
   <header>
     <div class="badge">BPSC • BSSC • बिहार पुलिस • SSC • रेलवे स्पेशल</div>
-    <h1>फोटो + हस्ताक्षर मेकर और KB कंप्रेसर</h1>
+    <h1>तुरंत फोटो-साइन मेकर और KB कंप्रेसर</h1>
     <p>एक ही स्ट्रिप में फोटो और साइन जोड़ें, तारीख (DOP) लिखें और सटीक KB में डाउनलोड करें</p>
   </header>
 
   <div class="container">
 
-    <!-- Step 1: Upload -->
+    <!-- Step 1 -->
     <div class="card">
       <div class="card-title">
         <span><span class="step-num">चरण 1</span> फोटो और हस्ताक्षर चुनें</span>
       </div>
 
-      <button type="button" class="btn-demo" id="loadDemoBtn">
+      <button type="button" class="btn-demo" id="loadDemoBtn" onclick="window.appLoadDemo()">
         ⚡ डेमो फोटो और साइन लोड करें (तुरंत टेस्ट करें)
       </button>
 
       <div class="upload-grid">
-        <label class="upload-box" id="photoBox">
-          <input type="file" id="photoInput" accept="image/*" />
+        <div class="upload-box" id="photoBox">
+          <input type="file" id="photoInput" accept="image/*" onchange="window.appFileChange(this, true)" />
           <div class="upload-icon">📷</div>
           <div class="upload-label">पासपोर्ट फोटो चुनें</div>
-          <div class="upload-sub" id="photoStatus">गैलरी से चुनें</div>
-        </label>
+          <div class="upload-sub" id="photoStatus">यहाँ टच करके चुनें</div>
+        </div>
 
-        <label class="upload-box" id="signBox">
-          <input type="file" id="signInput" accept="image/*" />
+        <div class="upload-box" id="signBox">
+          <input type="file" id="signInput" accept="image/*" onchange="window.appFileChange(this, false)" />
           <div class="upload-icon">✍️</div>
           <div class="upload-label">हस्ताक्षर चुनें</div>
           <div class="upload-sub" id="signStatus">सादा कागज़ पर साइन</div>
-        </label>
+        </div>
       </div>
     </div>
 
-    <!-- Step 2: Layout Mode -->
+    <!-- Step 2 -->
     <div class="card">
       <div class="card-title">
         <span><span class="step-num">चरण 2</span> फ़ॉर्मेट चुनें (Layout Mode)</span>
       </div>
       <div class="mode-group">
-        <button type="button" class="mode-btn active" data-mode="both">
+        <button type="button" class="mode-btn active" data-mode="both" onclick="window.appSetMode('both', this)">
           <span>मोड 1: फोटो + हस्ताक्षर एक साथ (Vertical Strip)</span>
           <span class="tag">सबसे ज़्यादा उपयोगी</span>
         </button>
-        <button type="button" class="mode-btn" data-mode="photo">
+        <button type="button" class="mode-btn" data-mode="photo" onclick="window.appSetMode('photo', this)">
           <span>मोड 2: केवल फोटो + DOP पट्टी</span>
           <span class="tag">Only Photo</span>
         </button>
-        <button type="button" class="mode-btn" data-mode="sign">
+        <button type="button" class="mode-btn" data-mode="sign" onclick="window.appSetMode('sign', this)">
           <span>मोड 3: केवल हस्ताक्षर (साफ़ और डार्क)</span>
           <span class="tag">Only Sign</span>
         </button>
       </div>
     </div>
 
-    <!-- Step 3: Name, DOP & Signature Enhancement -->
+    <!-- Step 3 -->
     <div class="card">
       <div class="card-title">
         <span><span class="step-num">चरण 3</span> नाम, फोटो की तारीख (DOP) और साफ़-सफ़ाई</span>
@@ -527,20 +522,20 @@
 
       <label class="toggle-row" for="dopToggle">
         <span>फोटो के नीचे नाम और DOP पट्टी जोड़ें</span>
-        <input type="checkbox" id="dopToggle" checked />
+        <input type="checkbox" id="dopToggle" checked onchange="window.appToggleDop()" />
       </label>
 
       <div id="dopFields">
         <div class="form-row">
           <label class="field-label" for="applicantName">आवेदक का नाम (अंग्रेज़ी में - वैकल्पिक)</label>
-          <input type="text" id="applicantName" placeholder="जैसे: GAUTAM KUMAR" maxlength="32" />
+          <input type="text" id="applicantName" placeholder="जैसे: GAUTAM KUMAR" maxlength="32" oninput="window.appRender()" />
         </div>
 
         <div class="form-row">
           <label class="field-label" for="dopDate">फोटो खिंचवाने की तारीख (DOP)</label>
           <div class="date-row">
-            <input type="date" id="dopDate" />
-            <button type="button" class="btn-today" id="todayBtn">आज की तारीख डालें</button>
+            <input type="date" id="dopDate" onchange="window.appRender()" />
+            <button type="button" class="btn-today" onclick="window.appSetToday()">आज की तारीख डालें</button>
           </div>
         </div>
       </div>
@@ -550,30 +545,30 @@
           <span>हस्ताक्षर की स्याही गहरा करें (Signature Contrast)</span>
           <span id="contrastVal">130%</span>
         </div>
-        <input type="range" id="signContrast" min="100" max="220" value="130" />
+        <input type="range" id="signContrast" min="100" max="220" value="130" oninput="window.appUpdateContrast(this.value)" />
       </div>
     </div>
 
-    <!-- Step 4: Exact KB Compressor -->
+    <!-- Step 4 -->
     <div class="card">
       <div class="card-title">
         <span><span class="step-num">चरण 4</span> फ़ाइल साइज़ चुनें (Strict KB Limit)</span>
       </div>
 
       <div class="kb-grid">
-        <button type="button" class="kb-btn" data-kb="20">20 KB से कम</button>
-        <button type="button" class="kb-btn active" data-kb="50">50 KB से कम</button>
-        <button type="button" class="kb-btn" data-kb="100">100 KB से कम</button>
-        <button type="button" class="kb-btn" data-kb="custom">कस्टम KB</button>
+        <button type="button" class="kb-btn" onclick="window.appSetKB(20, this)">20 KB से कम</button>
+        <button type="button" class="kb-btn active" onclick="window.appSetKB(50, this)">50 KB से कम</button>
+        <button type="button" class="kb-btn" onclick="window.appSetKB(100, this)">100 KB से कम</button>
+        <button type="button" class="kb-btn" onclick="window.appSetKB('custom', this)">कस्टम KB</button>
       </div>
 
       <div class="custom-kb-wrap" id="customKbWrap">
         <label class="field-label" style="margin:0; white-space:nowrap;">अधिकतम KB:</label>
-        <input type="number" id="customKbInput" min="5" max="1000" value="30" />
+        <input type="number" id="customKbInput" min="5" max="1000" value="30" oninput="window.appRender()" />
       </div>
     </div>
 
-    <!-- Step 5: Live Preview & Download -->
+    <!-- Step 5 -->
     <div class="card">
       <div class="card-title">
         <span><span class="step-num">चरण 5</span> लाइव प्रिव्यू और डाउनलोड</span>
@@ -584,16 +579,15 @@
       </div>
 
       <div class="status-badge" id="statusBadge">
-        कृपया फोटो/साइन चुनें या "डेमो फोटो और साइन लोड करें" दबाएँ
+        तैयार है ✅ ऊपर से फोटो चुनें या "डेमो फोटो और साइन लोड करें" दबाएँ
       </div>
       <div class="dim-info" id="dimInfo">पिक्सल साइज़: —</div>
 
-      <button type="button" class="btn-download" id="downloadBtn">
+      <button type="button" class="btn-download" onclick="window.appDownload()">
         ⬇️ JPG डाउनलोड करें
       </button>
     </div>
 
-    <!-- Bihar Form Rules Guide -->
     <div class="guide-box">
       <h3>📌 बिहार सरकारी फॉर्म के लिए ज़रूरी नियम:</h3>
       <ul>
@@ -606,145 +600,151 @@
   </div>
 
   <script>
-    (function () {
-      // State
-      let photoImg = null;
-      let signImg = null;
-      let currentMode = 'both'; // 'both' | 'photo' | 'sign'
-      let targetLimitKB = 50;
-      let isCustomKB = false;
-      let finalBlob = null;
-      let finalSizeKB = 0;
+    var photoImg = null;
+    var signImg = null;
+    var currentMode = 'both';
+    var targetLimitKB = 50;
+    var isCustomKB = false;
+    var finalDataUrl = '';
+    var finalSizeKB = 0;
 
-      // DOM Elements
-      const photoInput = document.getElementById('photoInput');
-      const signInput = document.getElementById('signInput');
-      const photoBox = document.getElementById('photoBox');
-      const signBox = document.getElementById('signBox');
-      const photoStatus = document.getElementById('photoStatus');
-      const signStatus = document.getElementById('signStatus');
-      const loadDemoBtn = document.getElementById('loadDemoBtn');
+    function appSetToday() {
+      var now = new Date();
+      var yyyy = now.getFullYear();
+      var mm = String(now.getMonth() + 1).padStart(2, '0');
+      var dd = String(now.getDate()).padStart(2, '0');
+      document.getElementById('dopDate').value = yyyy + '-' + mm + '-' + dd;
+      appRender();
+    }
 
-      const modeBtns = document.querySelectorAll('.mode-btn');
-      const dopToggle = document.getElementById('dopToggle');
-      const dopFields = document.getElementById('dopFields');
-      const applicantName = document.getElementById('applicantName');
-      const dopDate = document.getElementById('dopDate');
-      const todayBtn = document.getElementById('todayBtn');
-      const signContrast = document.getElementById('signContrast');
-      const contrastVal = document.getElementById('contrastVal');
+    function formatIndianDate(isoStr) {
+      if (!isoStr) return '';
+      var parts = isoStr.split('-');
+      if (parts.length !== 3) return isoStr;
+      return parts[2] + '-' + parts[1] + '-' + parts[0];
+    }
 
-      const kbBtns = document.querySelectorAll('.kb-btn');
-      const customKbWrap = document.getElementById('customKbWrap');
-      const customKbInput = document.getElementById('customKbInput');
+    function appLoadDemo() {
+      var pCanvas = document.createElement('canvas');
+      pCanvas.width = 350;
+      pCanvas.height = 450;
+      var pCtx = pCanvas.getContext('2d');
 
-      const previewCanvas = document.getElementById('previewCanvas');
-      const statusBadge = document.getElementById('statusBadge');
-      const dimInfo = document.getElementById('dimInfo');
-      const downloadBtn = document.getElementById('downloadBtn');
+      pCtx.fillStyle = '#e0f2fe';
+      pCtx.fillRect(0, 0, 350, 450);
 
-      // Set Today's Date by default
-      function setTodayDate() {
-        const now = new Date();
-        const yyyy = now.getFullYear();
-        const mm = String(now.getMonth() + 1).padStart(2, '0');
-        const dd = String(now.getDate()).padStart(2, '0');
-        dopDate.value = `${yyyy}-${mm}-${dd}`;
+      pCtx.fillStyle = '#1e3a8a';
+      pCtx.beginPath();
+      pCtx.ellipse(175, 430, 125, 110, 0, Math.PI, 0);
+      pCtx.fill();
+
+      pCtx.fillStyle = '#ffffff';
+      pCtx.beginPath();
+      pCtx.moveTo(135, 325);
+      pCtx.lineTo(175, 375);
+      pCtx.lineTo(215, 325);
+      pCtx.closePath();
+      pCtx.fill();
+
+      pCtx.fillStyle = '#e2a77f';
+      pCtx.fillRect(148, 275, 54, 60);
+
+      pCtx.fillStyle = '#f1b994';
+      pCtx.beginPath();
+      pCtx.ellipse(175, 200, 68, 86, 0, 0, Math.PI * 2);
+      pCtx.fill();
+
+      pCtx.fillStyle = '#1e293b';
+      pCtx.beginPath();
+      pCtx.ellipse(175, 145, 72, 48, 0, Math.PI, 0);
+      pCtx.fill();
+
+      pCtx.fillStyle = '#0f172a';
+      pCtx.beginPath();
+      pCtx.arc(150, 195, 5, 0, Math.PI * 2);
+      pCtx.arc(200, 195, 5, 0, Math.PI * 2);
+      pCtx.fill();
+
+      pCtx.strokeStyle = '#7c2d12';
+      pCtx.lineWidth = 3;
+      pCtx.beginPath();
+      pCtx.arc(175, 228, 18, 0.15 * Math.PI, 0.85 * Math.PI);
+      pCtx.stroke();
+
+      pCtx.fillStyle = 'rgba(30, 58, 138, 0.2)';
+      pCtx.font = 'bold 20px sans-serif';
+      pCtx.textAlign = 'center';
+      pCtx.fillText('DEMO PHOTO', 175, 45);
+
+      var sCanvas = document.createElement('canvas');
+      sCanvas.width = 350;
+      sCanvas.height = 130;
+      var sCtx = sCanvas.getContext('2d');
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillRect(0, 0, 350, 130);
+
+      sCtx.strokeStyle = '#0f172a';
+      sCtx.lineWidth = 3.5;
+      sCtx.lineCap = 'round';
+      sCtx.lineJoin = 'round';
+      sCtx.beginPath();
+      sCtx.moveTo(45, 85);
+      sCtx.bezierCurveTo(65, 25, 95, 25, 85, 85);
+      sCtx.bezierCurveTo(105, 55, 125, 55, 130, 82);
+      sCtx.bezierCurveTo(145, 45, 165, 90, 185, 65);
+      sCtx.bezierCurveTo(205, 40, 220, 85, 255, 65);
+      sCtx.lineTo(305, 62);
+      sCtx.stroke();
+
+      sCtx.lineWidth = 2;
+      sCtx.beginPath();
+      sCtx.moveTo(55, 100);
+      sCtx.quadraticCurveTo(175, 92, 295, 98);
+      sCtx.stroke();
+
+      var img1 = new Image();
+      var img2 = new Image();
+      var loaded = 0;
+
+      function done() {
+        loaded++;
+        if (loaded === 2) {
+          photoImg = img1;
+          signImg = img2;
+          document.getElementById('photoBox').classList.add('loaded');
+          document.getElementById('signBox').classList.add('loaded');
+          document.getElementById('photoStatus').textContent = 'डेमो फोटो लोड ✅';
+          document.getElementById('signStatus').textContent = 'डेमो साइन लोड ✅';
+          var nameEl = document.getElementById('applicantName');
+          if (!nameEl.value.trim()) {
+            nameEl.value = 'GAUTAM KUMAR';
+          }
+          appRender();
+        }
       }
-      setTodayDate();
 
-      // Format YYYY-MM-DD to DD-MM-YYYY
-      function formatIndianDate(isoStr) {
-        if (!isoStr) return '';
-        const parts = isoStr.split('-');
-        if (parts.length !== 3) return isoStr;
-        return `${parts[2]}-${parts[1]}-${parts[0]}`;
-      }
+      img1.onload = done;
+      img2.onload = done;
+      img1.src = pCanvas.toDataURL('image/png');
+      img2.src = sCanvas.toDataURL('image/png');
+    }
 
-      // Generate Demo Photo & Signature using Canvas
-      function loadDemoSamples() {
-        // 1. Demo Passport Photo
-        const pCanvas = document.createElement('canvas');
-        pCanvas.width = 350;
-        pCanvas.height = 450;
-        const pCtx = pCanvas.getContext('2d');
-
-        // Light sky/white background
-        pCtx.fillStyle = '#e0f2fe';
-        pCtx.fillRect(0, 0, 350, 450);
-
-        // Shoulders / Shirt
-        pCtx.fillStyle = '#1e3a8a';
-        pCtx.beginPath();
-        pCtx.ellipse(175, 430, 125, 110, 0, Math.PI, 0);
-        pCtx.fill();
-
-        // Collar
-        pCtx.fillStyle = '#ffffff';
-        pCtx.beginPath();
-        pCtx.moveTo(135, 325);
-        pCtx.lineTo(175, 375);
-        pCtx.lineTo(215, 325);
-        pCtx.closePath();
-        pCtx.fill();
-
-        // Neck
-        pCtx.fillStyle = '#e2a77f';
-        pCtx.fillRect(148, 275, 54, 60);
-
-        // Face
-        pCtx.fillStyle = '#f1b994';
-        pCtx.beginPath();
-        pCtx.ellipse(175, 200, 68, 86, 0, 0, Math.PI * 2);
-        pCtx.fill();
-
-        // Hair
-        pCtx.fillStyle = '#1e293b';
-        pCtx.beginPath();
-        pCtx.ellipse(175, 145, 72, 48, 0, Math.PI, 0);
-        pCtx.fill();
-
-        // Eyes & Smile
-        pCtx.fillStyle = '#0f172a';
-        pCtx.beginPath();
-        pCtx.arc(150, 195, 5, 0, Math.PI * 2);
-        pCtx.arc(200, 195, 5, 0, Math.PI * 2);
-        pCtx.fill();
-
-        pCtx.strokeStyle = '#7c2d12';
-        pCtx.lineWidth = 3;
-        pCtx.beginPath();
-        pCtx.arc(175, 228, 18, 0.15 * Math.PI, 0.85 * Math.PI);
-        pCtx.stroke();
-
-        // Label watermark on demo photo
-        pCtx.fillStyle = 'rgba(30, 58, 138, 0.15)';
-        pCtx.font = 'bold 20px sans-serif';
-        pCtx.textAlign = 'center';
-        pCtx.fillText('DEMO PHOTO', 175, 45);
-
-        // 2. Demo Signature
-        const sCanvas = document.createElement('canvas');
-        sCanvas.width = 350;
-        sCanvas.height = 130;
-        const sCtx = sCanvas.getContext('2d');
-        sCtx.fillStyle = '#ffffff';
-        sCtx.fillRect(0, 0, 350, 130);
-
-        sCtx.strokeStyle = '#0f172a';
-        sCtx.lineWidth = 3.2;
-        sCtx.lineCap = 'round';
-        sCtx.lineJoin = 'round';
-        sCtx.beginPath();
-        sCtx.moveTo(45, 85);
-        sCtx.bezierCurveTo(65, 25, 95, 25, 85, 85);
-        sCtx.bezierCurveTo(105, 55, 125, 55, 130, 82);
-        sCtx.bezierCurveTo(145, 45, 165, 90, 185, 65);
-        sCtx.bezierCurveTo(205, 40, 220, 85, 255, 65);
-        sCtx.lineTo(305, 62);
-        sCtx.stroke();
-
-        // Underline flourish
-        sCtx.lineWidth = 2;
-        sCtx.beginPath();
-        sCtx.moveTo(55, 100
+    function appFileChange(input, isPhoto) {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        var img = new Image();
+        img.onload = function () {
+          if (isPhoto) {
+            photoImg = img;
+            document.getElementById('photoBox').classList.add('loaded');
+            document.getElementById('photoStatus').textContent = 'फोटो तैयार ✅';
+          } else {
+            signImg = img;
+            document.getElementById('signBox').classList.add('loaded');
+            document.getElementById('signStatus').textContent = 'हस्ताक्षर तैयार ✅';
+          }
+          appRender();
+        };
+        img.src = e.target.resu
